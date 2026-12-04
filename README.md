@@ -6,6 +6,8 @@ Data, assumptions and code behind this chart:
 
 On 22 November 2026 OpenAI published base-model log-perplexity for its models since GPT-3.5, measured on a fixed snapshot of its own codebase. This repo asks where Anthropic's models would sit on that axis, using Epoch AI's Capabilities Index (ECI) as the bridge.
 
+> **Update, 4 December 2026:** Anthropic has since published its own loss curve and three internal models. See [Version 2](#version-2-4-december-2026) at the end of this page for the updated chart, data and results. The sections before it describe version 1 as posted on 22 November.
+
 **Every Claude number here is a capability-equivalent estimate. None is a measured loss for any Anthropic model.** A Claude point at 0.80 means: Epoch scores that model about as capable as an OpenAI model whose base loss is 0.80.
 
 ## Result
@@ -94,3 +96,62 @@ The random seed is fixed, so the estimates reproduce exactly. The chart uses the
 Code is under the MIT licence. The data files compile figures from the sources above and remain theirs.
 
 The analysis was prepared with Claude (Claude Fable 5.2) from public sources only. Claude has no inside information about Anthropic's or OpenAI's training runs.
+
+## Version 2 (4 December 2026)
+
+![Anthropic's newest internal model lands near 0.72 on OpenAI's perplexity scale](results/v2/claude_on_openai_scale_v2.png)
+
+On 4 December Anthropic published its own pretraining loss curve, its internal index (AECI) for both labs' models, and three internal models. Version 2 uses that data. Version 1 above is unchanged.
+
+### Result
+
+| Model | Status | On OpenAI's scale | 80% range | Anthropic's index at face value |
+|---|---|---|---|---|
+| GPT-6.2 Astra | published by OpenAI | 0.761 | | |
+| Claude Fable 5.2 | estimate | 0.750 | 0.737–0.762 | 0.742 |
+| Anthropic internal model, Sep 2026 | estimate | 0.745 | 0.729–0.759 | 0.726 |
+| OpenAI internal model | published by OpenAI | 0.732 | | |
+| Anthropic internal model, Nov 2026 | estimate | 0.720 | 0.703–0.735 | 0.697 |
+
+The November model is past OpenAI's internal model in 85% of draws. The September model is the likeliest match for what version 1 called Model 4 (0.749 then, 0.745 now); Anthropic's post does not use that name.
+
+### What changed
+
+- **New data** in [`data/v2/`](data/v2): Anthropic's loss for 22 models on its own codebase, AECI for 36 models from both labs, and a fresh Epoch snapshot. All Anthropic figures were read from the data labels of the charts in [its post](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier).
+- **How it was read.** Anthropic's values come from the charts' own data labels on the page, to the precision shown there. The Epoch snapshot came through an automated page fetch, read twice on 4 December with the same result.
+- **Epoch re-scored its models** between 23 November and 4 December. Fable 5.2 moved from 173.4 to 172.87 and GPT-6.2 Astra from 172.82 to 171.38, which shifts Fable 5.2 from 0.757 to 0.750.
+- **Internal models** are converted from AECI to an Epoch-equivalent using nine released Claude models that have both scores (Epoch = 44.5 + 0.704 × AECI, residual sd 1.0). As in version 1, two routes are mixed: anchoring on Fable 5.2 and reading off the fitted line.
+- **Extrapolation slope** beyond OpenAI's last released model is now uniform 1.0 to 1.6 Epoch points per 0.01 of loss (was 1.0 to 1.64).
+- **Plot dates.** Anthropic gives only the month an internal model was released internally; they are drawn at the start of that month. Released Claude models are drawn at public release.
+
+### Two readings of the internal models
+
+Anthropic scores Claude at its best internal settings and OpenAI at public settings, and says the comparison is not like-for-like. On AECI, Fable 5.2 leads GPT-6.2 Astra by 3.0 points; on Epoch, where both run at public settings, by 1.5. For Opus 5.5 against GPT-6 Astra the two indices give +3.8 and −0.6.
+
+The main estimate converts internal models to an Epoch-equivalent first, which removes that asymmetry. The "face value" column instead reads Claude's AECI straight off OpenAI's AECI curve. It runs 0.01 to 0.03 lower.
+
+### What Anthropic's real loss shows
+
+Anthropic's loss is on a different dataset (0.225 to 0.313), so levels cannot be compared with OpenAI's. Shapes can.
+
+| | Since Dec 2025 | Since Mar 2023 |
+|---|---|---|
+| OpenAI, best released (0.761) | −14.3% | −16.6% |
+| OpenAI, internal (0.732) | −17.6% | −19.8% |
+| Anthropic, best released (0.237) | −10.2% | −24.3% |
+| Anthropic, internal Nov 2026 (0.225) | −14.8% | −28.1% |
+
+- **Capability per unit of loss differs between the labs.** From Dec 2025 to the latest release, OpenAI gained 1.2 Epoch points per 1% fall in its loss and Anthropic 2.1 (1.4 and 2.7 on AECI). This is direct evidence against assumption A1, or evidence that relative changes on different datasets do not compare.
+- **Capability moves at constant loss.** Opus 4.5 to Opus 4.6 gained 5.8 AECI points at the same loss; Claude 3.5 to 3.7 Sonnet gained 10.5.
+- **Different base, same capability.** Opus 5 (loss 0.255) and Fable 5 (0.250) score 170.7 and 169.9.
+
+### Still untested
+
+No Claude model has been measured on OpenAI's dataset. The only outside model that has, Microsoft's MAI-2 Base at 0.819, has no Epoch score, so it cannot check the method.
+
+### Reproduce
+
+```
+python src/v2_estimate.py   # results/v2/estimates.csv, estimates.json, loss_change.csv, diagnostics.txt
+python src/v2_chart.py      # results/v2/claude_on_openai_scale_v2.png
+```

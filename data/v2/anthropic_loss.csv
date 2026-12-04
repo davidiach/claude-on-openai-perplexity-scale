@@ -1,0 +1,23 @@
+model,series,loss,month,public_release
+Claude 1,released_frontier,0.313,2023-03,2023-03-14
+Claude 2,released_frontier,0.308,2023-07,2023-07-11
+Claude 3 Opus,released_frontier,0.295,2024-02,2024-02-29
+3.5 Sonnet,released_frontier,0.279,2024-06,2024-06-20
+3.6 Sonnet,released_frontier,0.279,2024-10,2024-10-22
+3.7 Sonnet,released_frontier,0.279,2025-02,2025-02-24
+Opus 4,released_frontier,0.269,2025-05,2025-05-22
+Opus 4.1,released_frontier,0.269,2025-07,2025-08-05
+Opus 4.5,released_frontier,0.264,2025-11,2025-11-24
+Opus 4.6,released_frontier,0.264,2026-01,2026-02-05
+Mythos Preview,released_frontier,0.250,2026-04,2026-04-07
+Fable 5,released_frontier,0.250,2026-06,2026-06-09
+Fable 5.1,released_frontier,0.248,2026-08,2026-09-01
+Opus 5.5,released_frontier,0.243,2026-09,2026-09-22
+Fable 5.2,released_frontier,0.237,2026-09,2026-11-09
+Sonnet 4.5,released_other,0.270,2025-09,2025-09-29
+Opus 4.7,released_other,0.259,2026-04,2026-04-16
+Opus 4.8,released_other,0.258,2026-05,2026-05-28
+Opus 5,released_other,0.255,2026-07,2026-07-24
+Internal model Aug 2026,internal,0.238,2026-08,
+Internal model Sep 2026,internal,0.231,2026-09,
+Internal model Nov 2026,internal,0.225,2026-11,

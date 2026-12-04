@@ -1,0 +1,6 @@
+lab,model,loss_own_scale,pct_change_since_dec_2025,pct_change_since_mar_2023
+OpenAI,GPT-6.2 Astra (released),0.761,-14.3,-16.6
+OpenAI,Internal model,0.732,-17.6,-19.8
+Anthropic,Fable 5.2 (released),0.237,-10.2,-24.3
+Anthropic,Internal model Sep 2026,0.231,-12.5,-26.2
+Anthropic,Internal model Nov 2026,0.225,-14.8,-28.1

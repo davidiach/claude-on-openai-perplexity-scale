@@ -1,0 +1,37 @@
+model,lab,series,aeci,month,epoch_model
+Claude 2,Anthropic,released_frontier,117.0,2023-07,Claude 2
+Claude 3 Opus,Anthropic,released_frontier,124.2,2024-02,Claude 3 Opus
+3.5 Sonnet,Anthropic,released_frontier,130.0,2024-06,Claude 3.5 Sonnet
+3.6 Sonnet,Anthropic,released_frontier,132.9,2024-10,Claude 3.5 Sonnet (Oct 2024)
+3.7 Sonnet,Anthropic,released_frontier,140.5,2025-02,Claude 3.7 Sonnet
+Opus 4,Anthropic,released_frontier,143.5,2025-05,Claude Opus 4
+Sonnet 4.5,Anthropic,released_frontier,148.0,2025-09,Claude Sonnet 4.5
+Opus 4.5,Anthropic,released_frontier,151.8,2025-11,Claude Opus 4.5
+Opus 4.6,Anthropic,released_frontier,157.6,2026-01,Claude Opus 4.6
+Opus 4.7,Anthropic,released_frontier,161.1,2026-04,Claude Opus 4.7
+Opus 4.8,Anthropic,released_frontier,164.4,2026-05,Claude Opus 4.8
+Fable 5,Anthropic,released_frontier,169.9,2026-06,Claude Fable 5
+Opus 5,Anthropic,released_frontier,170.7,2026-07,Claude Opus 5
+Fable 5.1,Anthropic,released_frontier,174.6,2026-08,Claude Fable 5.1
+Opus 5.5,Anthropic,released_frontier,177.4,2026-09,Claude Opus 5.5
+Fable 5.2,Anthropic,released_frontier,179.4,2026-09,Claude Fable 5.2
+Opus 4.1 (no thinking),Anthropic,released_other,139.4,2025-07,
+Mythos Preview,Anthropic,released_other,168.0,2026-04,
+Internal model Aug 2026,Anthropic,internal,175.8,2026-08,
+Internal model Sep 2026,Anthropic,internal,181.8,2026-09,
+Internal model Nov 2026,Anthropic,internal,186.3,2026-11,
+GPT-4,OpenAI,released_frontier,120.2,2023-06,GPT-4 (Mar 2023)
+GPT-4 Turbo,OpenAI,released_frontier,123.3,2023-11,GPT-4 Turbo (Nov 2023)
+GPT-4o,OpenAI,released_frontier,127.3,2024-05,GPT-4o (May 2024)
+o1-preview,OpenAI,released_frontier,134.4,2024-09,o1-preview
+o1,OpenAI,released_frontier,142.5,2024-12,o1
+o3,OpenAI,released_frontier,148.8,2025-04,o3
+GPT-5,OpenAI,released_frontier,151.6,2025-08,GPT-5
+GPT-5.2,OpenAI,released_frontier,156.4,2025-12,GPT-5.2
+GPT-5.4,OpenAI,released_frontier,160.2,2026-03,GPT-5.4
+GPT-5.5,OpenAI,released_frontier,162.6,2026-04,GPT-5.5
+GPT-5.6 Sol,OpenAI,released_frontier,165.8,2026-07,GPT-5.6 Sol
+GPT-6 Astra,OpenAI,released_frontier,173.6,2026-09,GPT-6 Astra
+GPT-6.2 Astra,OpenAI,released_frontier,176.4,2026-11,GPT-6.2 Astra
+GPT-4.5,OpenAI,released_other,136.8,2025-02,GPT-4.5
+GPT-4.1,OpenAI,released_other,137.0,2025-04,GPT-4.1
